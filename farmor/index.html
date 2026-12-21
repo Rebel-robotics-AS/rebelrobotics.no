@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farmors oppskrifter</title>
+<meta name="claude:search" content="En interaktiv oppskriftsbok avskrevet fra en gammel håndskrevet norsk kokebok, med kaker, brød, middag og desserter. Søk og filtrer etter kategori, åpne en oppskrift med ingredienser og fremgangsmåte, og se den originale håndskrevne siden ved siden av. Rødrutete duk på forsiden med tittelen og et fastteipet portrett på et linjert ark, og en bunke fotograferte sider som kan stokkes for å trekke en oppskrift. Fargekodede kategorier, avkrysning av ingredienser, omregning av mengder og en bla-i-boka-visning side for side.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Figtree:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero band" id="topp">
+  <div class="hero-in">
+    <div class="ark-papir">
+      <div class="tittel-rad">
+        <div class="tittel">
+          <h1>Farmors oppskrifter</h1>
+          <svg class="strek-under" viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9 C 60 3, 120 12, 180 6 S 270 4, 297 8"/></svg>
+        </div>
+        <figure class="portrett" id="portrett" hidden><img id="portrett-img" alt="Portrett av farmor"><figcaption>Farmor</figcaption></figure>
+      </div>
+      <p class="lead" id="lead">Oppskriftene fra farmors håndskrevne bok, avskrevet og søkbare. Åpne en oppskrift for å se hennes egen håndskrift ved siden av.</p>
+      <form class="sok" id="sokform" role="search">
+        <label for="sok" class="vh">Søk i oppskriftene</label>
+        <input id="sok" type="search" placeholder="Søk: sandkaker, kardemomme, sirup …" autocomplete="off">
+      </form>
+      <div class="hero-knapper">
+        <a class="knapp blekk" href="#bok">Bla i boka</a>
+      </div>
+    </div>
+    <div class="bunke-felt">
+      <div class="bunke" id="bunke"></div>
+      <div class="bunke-lapp" id="bunkelapp" aria-live="polite">
+        <div><small id="bunke-hva">Dagens oppskrift</small><a id="bunke-tittel" href="#">&nbsp;</a><span id="bunke-meta"></span></div>
+        <button class="knapp smor" id="tilfeldig" type="button">Trekk en ny</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="kat band" aria-label="Kategorier">
+  <div class="kat-in scroll" id="kategorier"></div>
+</nav>
+
+<main id="liste" class="band liste">
+  <p class="laster" id="laster">Henter oppskriftene …</p>
+</main>
+
+<section id="bok" class="bok band" hidden>
+  <div class="bok-topp"><div>
+    <a class="tilbake" href="#">Alle oppskrifter</a>
+    <h2>Bla i boka</h2>
+    <p>Alle sidene slik de er fotografert, i bokas rekkefølge. Trykk på en side for å se den stort, eller på en oppskrift for å åpne den.</p>
+  </div></div>
+  <div class="bok-rull" id="bokrull" tabindex="0" aria-label="Sidene i boka"></div>
+  <div class="bok-nav">
+    <button class="knapp hvit" id="forrige" type="button">← Forrige side</button>
+    <span id="sideteller"></span>
+    <button class="knapp hvit" id="neste" type="button">Neste side →</button>
+  </div>
+</section>
+
+<article id="oppskrift" class="oppskrift" hidden></article>
+
+<div id="lysboks" class="lysboks" hidden role="dialog" aria-modal="true" aria-label="Originalside">
+  <div class="lb-bar">
+    <span id="lb-tittel"></span>
+    <div>
+      <button class="knapp lys" id="lb-ut" type="button" aria-label="Zoom ut">−</button>
+      <button class="knapp lys" id="lb-inn" type="button" aria-label="Zoom inn">+</button>
+      <button class="knapp lys" id="lb-lukk" type="button">Lukk</button>
+    </div>
+  </div>
+  <div class="lb-rull" id="lb-rull"><img id="lb-img" alt=""></div>
+</div>
+
+<footer class="fot band">
+  <p>Avskrevet fra fotografier av boka. Ord med stiplet understrek er usikre tolkninger, og <span class="ul">uleselig</span> betyr at teksten ikke lot seg tyde. Sammenlign alltid med originalen når noe ser rart ut.</p>
+</footer>
+
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#sok').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
