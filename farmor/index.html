@@ -1,79 +1,128 @@
 <!DOCTYPE html>
-<html lang="no">
+<html lang="nb">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Farmors oppskrifter</title>
-<meta name="claude:search" content="En interaktiv oppskriftsbok avskrevet fra en gammel håndskrevet norsk kokebok, med kaker, brød, middag og desserter. Søk og filtrer etter kategori, åpne en oppskrift med ingredienser og fremgangsmåte, og se den originale håndskrevne siden ved siden av. Rød forside med stor, fet tittel der et lite portrett sitter inne i teksten, og en bunke fotograferte sider som kan stokkes for å trekke en oppskrift. Fargekodede kategorier, avkrysning av ingredienser, omregning av mengder og en bla-i-boka-visning side for side.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400&display=swap" rel="stylesheet">
+<meta name="description" content="Bla i farmors håndskrevne oppskriftsbok, søk i oppskriftene og les dem ved siden av originalen.">
+<link rel="preload" href="skrift/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="skrift/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="hero band" id="topp">
-  <div class="hero-in">
+<svg class="symboler" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="i-bok" viewBox="0 0 24 24"><path d="M12 6c-3-2-6.5-2.6-10-2v15c3.5-.6 7 0 10 2 3-2 6.5-2.6 10-2V4c-3.5-.6-7 0-10 2Zm0 0v15"/><path d="M5 8q2 0 4 .9M5 12q2 0 4 .9m6-4q2-.9 4-.9m-4 4.9q2-.9 4-.9"/></symbol>
+    <symbol id="i-hjerte" viewBox="0 0 24 24"><path d="M12 21C8 17.4 2 13.8 2 8.6 2 3 9 1 12 6.4 15 1 22 3 22 8.6c0 5.2-6 8.8-10 12.4Z"/></symbol>
+    <symbol id="i-trekk" viewBox="0 0 24 24"><path d="M2.5 6H5c6 0 7 12 13 12h3m-3.5-3.5L21 18l-3.5 3.5M2.5 18H5c2.1 0 3.4-1.6 4.5-3.2m5-6C16 6.6 17 6 18 6h3m-3.5-3.5L21 6l-3.5 3.5"/></symbol>
+    <symbol id="i-sok" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5.5 5.5"/></symbol>
+    <symbol id="i-pil" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-ned" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-alle" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="i-kake" viewBox="0 0 24 24"><path d="M2 11 16 6q6 1 6 5v9H2Zm0 0h20M2 15q2.5-2 5 0t5 0 5 0 5 0"/><circle cx="13" cy="5" r="2.4"/><path d="m14 3 2-2"/></symbol>
+    <symbol id="i-kjeks" viewBox="0 0 24 24"><path d="M14 2.5A9.8 9.8 0 1 0 21.5 11q-4 .5-4-4.2Q13 7 14 2.5Z"/><path stroke-width="3.2" d="M8 8h.1M7 14h.1m5-3h.1m1 6h.1m4-4h.1"/></symbol>
+    <symbol id="i-vaffel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.8"/><path d="m4 6 14 14M7 4l13 13M3 11l10 10m-2-18 10 10M4 17 17 4M7 20 20 7M3 12l9-9m0 18 9-9"/></symbol>
+    <symbol id="i-brod" viewBox="0 0 24 24"><path d="M3 18c-2.5-2.5-1-8 3-11s11-3 14 2q2.7 4 1 9c-6 1.4-12 1.4-18 0Z"/><path d="M5 8q3 0 4 5m0-8q4 1 4.5 6m.5-6q3 1 4 6"/></symbol>
+    <symbol id="i-dessert" viewBox="0 0 24 24"><path d="M2 10h20q-1 7-10 7t-10-7Zm10 7v4m-4 0h8M4 10a4 4 0 0 1 6-4 4 4 0 0 1 8 1q2 0 2 3m-10-4q3 1 3 4"/></symbol>
+    <symbol id="i-middag" viewBox="0 0 24 24"><path d="M2 18h20M3 15a9 9 0 0 1 18 0ZM12 6V3m-1.5 0h3M7 12l2-2"/></symbol>
+  </defs>
+</svg>
+<header class="hero" id="topp">
+  <div class="hero-in bredde">
     <div class="hero-tekst">
-      <h1>Farmors <span class="pille" id="portrett" hidden aria-hidden="true"><img id="portrett-img" alt=""></span> oppskrifter</h1>
-      <p class="lead" id="lead">Oppskriftene fra farmors håndskrevne bok, avskrevet og søkbare. Åpne en oppskrift for å se hennes egen håndskrift ved siden av.</p>
-      <form class="sok" id="sokform" role="search">
-        <label for="sok" class="vh">Søk i oppskriftene</label>
-        <input id="sok" type="search" placeholder="Søk: sandkaker, kardemomme, sirup …" autocomplete="off">
-      </form>
+      <h1><span>Farmors<svg class="krusedull" viewBox="0 0 102 97" aria-hidden="true">
+        <path d="M47 84C36 68 2 44 9 23 14 8 36 14 45 43 46 24 62 2 78 12 97 24 66 63 46 86 33 64 1 38 12 21 19 11 38 20 45 44M49 82C70 55 96 21 78 12"/>
+        <path d="M85 56q6-4 12-6M82 66l12 3M74 76l6 9"/>
+      </svg></span> oppskrifter</h1>
+      <p id="lead">Fra farmors håndskrevne oppskriftsbok.</p>
       <div class="hero-knapper">
-        <a class="knapp hvit" href="#bok">Bla i boka</a>
+        <a class="knapp fylt" href="#bok"><svg class="ikon" aria-hidden="true"><use href="#i-bok"/></svg>Bla i boka</a>
+        <button class="knapp" id="tilfeldig" type="button"><svg class="ikon" aria-hidden="true"><use href="#i-trekk"/></svg>Overrask meg</button>
       </div>
     </div>
-    <div class="bunke-felt">
-      <div class="bunke" id="bunke"></div>
-      <div class="bunke-lapp" id="bunkelapp" aria-live="polite">
-        <div><small id="bunke-hva">Dagens oppskrift</small><a id="bunke-tittel" href="#">&nbsp;</a><span id="bunke-meta"></span></div>
-        <button class="knapp mork" id="tilfeldig" type="button">Trekk en ny</button>
+    <div class="album">
+      <div id="manuskript" class="papir" aria-hidden="true"><img alt=""></div>
+      <div class="portrett" id="portrett" hidden>
+        <img id="portrett-img" alt="Farmor smiler til fotografen" width="600" height="750" fetchpriority="high">
       </div>
+      <img class="jordbaer" src="img/markjordbaer.svg" alt="">
+      <a class="dagens" id="dagens" hidden>
+        <svg viewBox="0 0 42 26" aria-hidden="true"><path d="M11 23a10 10 0 0 1 20 0M21 2v6M10 5l3 5M3 12l5 3M32 5l-3 5m10 2-5 3M1 23h40"/></svg>
+        Dagens<br>oppskrift
+        <svg class="ikon" aria-hidden="true"><use href="#i-pil"/></svg>
+      </a>
     </div>
   </div>
 </header>
 
-<nav class="kat band" aria-label="Kategorier">
-  <div class="kat-in scroll" id="kategorier"></div>
-</nav>
+<div id="samling" class="bredde">
+  <div class="liste-topp">
+    <h2 id="overskrift" aria-live="polite">Oppskrifter</h2>
+    <form class="sok" id="sokform" role="search">
+      <label for="sok" class="vh">Søk etter oppskrift eller ingrediens</label>
+      <svg class="ikon" aria-hidden="true"><use href="#i-sok"/></svg>
+      <input id="sok" type="search" placeholder="Søk etter oppskrift eller ingrediens" autocomplete="off">
+    </form>
+    <button class="knapp" id="favoritter" type="button" aria-pressed="false"><svg class="ikon" aria-hidden="true"><use href="#i-hjerte"/></svg>Favoritter<span id="ant-fav"></span></button>
+  </div>
+  <nav class="kat" aria-label="Kategorier">
+    <div id="kategorier"></div>
+    <button type="button" id="flere" aria-expanded="false" aria-controls="ekstra">Flere<svg class="ikon" aria-hidden="true"><use href="#i-ned"/></svg></button>
+    <div id="ekstra" hidden></div>
+  </nav>
+  <main id="liste">
+    <p id="laster">Henter oppskriftene …</p>
+  </main>
+</div>
 
-<main id="liste" class="band liste">
-  <p class="laster" id="laster">Henter oppskriftene …</p>
-</main>
-
-<section id="bok" class="bok band" hidden>
-  <div class="bok-topp"><div>
-    <a class="tilbake" href="#">Alle oppskrifter</a>
-    <h2>Bla i boka</h2>
-    <p>Alle sidene slik de er fotografert, i bokas rekkefølge. Trykk på en side for å se den stort, eller på en oppskrift for å åpne den.</p>
-  </div></div>
-  <div class="bok-rull" id="bokrull" tabindex="0" aria-label="Sidene i boka"></div>
-  <div class="bok-nav">
-    <button class="knapp hvit" id="forrige" type="button">← Forrige side</button>
-    <span id="sideteller"></span>
-    <button class="knapp hvit" id="neste" type="button">Neste side →</button>
+<section id="bok" class="bok" hidden aria-label="Bla i boka">
+  <div class="bredde">
+    <div class="bok-topp">
+      <a class="tilbake" href="#" aria-label="Alle oppskrifter" title="Alle oppskrifter">
+        <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 11 10-8 10 8m-17-2v12h5v-7h4v7h5V9"/></svg>
+        <span>Alle oppskrifter</span>
+      </a>
+      <h2>Bla i boka</h2>
+      <span class="tips">Trykk på en side for å forstørre</span>
+    </div>
+    <nav class="bok-nav" aria-label="Bla mellom oppslag">
+      <button class="knapp" id="forrige" type="button" aria-label="Forrige oppslag"><svg class="ikon" aria-hidden="true"><use href="#i-pil"/></svg><span>Forrige</span></button>
+      <div id="sidevalg">
+        <select id="sideteller" aria-label="Gå til side"></select>
+        <span id="kortnummer" aria-hidden="true"></span>
+      </div>
+      <button class="knapp" id="neste" type="button" aria-label="Neste oppslag"><span>Neste</span><svg class="ikon" aria-hidden="true"><use href="#i-pil"/></svg></button>
+    </nav>
+    <button id="vis-lenker" type="button" aria-expanded="false" aria-controls="bok-lenker" aria-label="Oppskrifter på siden" title="Oppskrifter på siden">
+      <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5" stroke-width="2.2"/></svg>
+    </button>
+    <div id="bokbord">
+      <div id="oppslag"></div>
+    </div>
+    <nav id="bok-lenker" aria-label="Oppskrifter på oppslaget" aria-live="polite"></nav>
   </div>
 </section>
 
 <article id="oppskrift" class="oppskrift" hidden></article>
 
-<div id="lysboks" class="lysboks" hidden role="dialog" aria-modal="true" aria-label="Originalside">
+<div id="lysboks" class="lysboks" hidden role="dialog" aria-modal="true" aria-labelledby="lb-tittel">
   <div class="lb-bar">
     <span id="lb-tittel"></span>
     <div>
-      <button class="knapp lys" id="lb-ut" type="button" aria-label="Zoom ut">−</button>
-      <button class="knapp lys" id="lb-inn" type="button" aria-label="Zoom inn">+</button>
-      <button class="knapp lys" id="lb-lukk" type="button">Lukk</button>
+      <button class="knapp" id="lb-original" type="button" aria-pressed="false">Hele fotoet</button>
+      <button class="knapp" id="lb-ut" type="button" aria-label="Zoom ut">−</button>
+      <button class="knapp" id="lb-inn" type="button" aria-label="Zoom inn">+</button>
+      <button class="knapp" id="lb-lukk" type="button">Lukk</button>
     </div>
   </div>
-  <div class="lb-rull" id="lb-rull"><img id="lb-img" alt=""></div>
+  <div class="lb-rull" id="lb-rull"><div class="papir" id="lb-ark"><img id="lb-img" alt=""></div></div>
 </div>
 
 <footer class="fot band">
-  <p>Avskrevet fra fotografier av boka. Ord med stiplet understrek er usikre tolkninger, og <span class="ul">uleselig</span> betyr at teksten ikke lot seg tyde. Sammenlign alltid med originalen når noe ser rart ut.</p>
+  <p>Oppskriftene er hentet fra Elsa Halvorsens oppskriftsbok som hun lagde gjennom et langt liv.</p>
 </footer>
 
+<script src="sidefoto.js"></script>
 <script src="app.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#sok').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
